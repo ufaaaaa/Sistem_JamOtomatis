@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sistem Jam Mata Kuliah Otomatis</title>
+  <style>
+    :root {
+      --bg: #f6f4fb;
+      --panel: #fff;
+      --ink: #29243a;
+      --muted: #817b91;
+      --purple: #7655c9;
+      --purple2: #eee8ff;
+      --line: #ece8f3;
+      --red: #d94b62;
+      --green: #23845b;
+      --shadow: 0 12px 32px rgba(43, 31, 77, .07)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.5 Inter, system-ui, -apple-system, Segoe UI, Arial, sans-serif
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: var(--purple);
+      color: white;
+      font-weight: 650
+    }
+
+    button.secondary {
+      background: var(--purple2);
+      color: var(--purple)
+    }
+
+    button.danger {
+      background: #fff0f1;
+      color: var(--red);
+      border: 1px solid #ffd6dc
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px
+    }
+
+    .login-card {
+      width: min(420px, 100%);
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: var(--shadow)
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: var(--purple2);
+      display: grid;
+      place-items: center;
+      color: var(--purple);
+      font-size: 24px
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 16px 0 6px
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 5px
+    }
+
+    h3 {
+      font-size: 15px;
+      margin-bottom: 12px
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 650;
+      margin: 12px 0 6px
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: #fff;
+      color: var(--ink);
+      outline: none
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px #7655c91a
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: 100vh
+    }
+
+    .sidebar {
+      background: #fff;
+      border-right: 1px solid var(--line);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 0 8px
+    }
+
+    .brand strong {
+      display: block
+    }
+
+    .brand small {
+      color: var(--muted)
+    }
+
+    .nav {
+      display: grid;
+      gap: 6px
+    }
+
+    .nav button {
+      background: transparent;
+      color: #625c70;
+      text-align: left;
+      font-weight: 600
+    }
+
+    .nav button.active,
+    .nav button:hover {
+      background: var(--purple2);
+      color: var(--purple)
+    }
+
+    .sidebar-foot {
+      margin-top: auto
+    }
+
+    .main {
+      padding: 30px;
+      max-width: 1400px;
+      width: 100%;
+      margin: auto
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px
+    }
+
+    .topbar p {
+      margin: 3px 0 0
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #f0f8f4;
+      color: var(--green);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 19px;
+      box-shadow: var(--shadow)
+    }
+
+    .metric {
+      font-size: 28px;
+      font-weight: 800;
+      margin: 8px 0 2px
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .section {
+      display: none
+    }
+
+    .section.active {
+      display: block
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0 15px
+    }
+
+    .table-wrap {
+      overflow: auto;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 650px
+    }
+
+    th,
+    td {
+      padding: 13px 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--line)
+    }
+
+    th {
+      font-size: 12px;
+      color: var(--muted);
+      background: #fbfaff
+    }
+
+    td {
+      font-size: 14px
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--purple2);
+      color: var(--purple);
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700
+    }
+
+    .actions {
+      display: flex;
+      gap: 7px
+    }
+
+    .actions button {
+      padding: 7px 10px;
+      font-size: 12px
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 14px
+    }
+
+    .form-grid .full {
+      grid-column: 1/-1
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .switchline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .switchline input {
+      width: 18px;
+      height: 18px
+    }
+
+    .notice {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: #fff8e8;
+      color: #8b641d;
+      font-size: 13px;
+      margin: 16px 0
+    }
+
+    .danger-panel {
+      border: 1px solid #ffd6dc;
+      background: #fffafb
+    }
+
+    .empty {
+      padding: 30px;
+      text-align: center;
+      color: var(--muted)
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #29243a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      z-index: 10;
+      max-width: min(420px, calc(100vw - 40px))
+    }
+
+    @media(max-width:850px) {
+      .app {
+        grid-template-columns: 1fr
+      }
+
+      .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 14px
+      }
+
+      .brand {
+        padding: 0
+      }
+
+      .nav {
+        display: flex;
+        overflow: auto
+      }
+
+      .nav button {
+        white-space: nowrap;
+        padding: 9px 11px
+      }
+
+      .sidebar-foot {
+        display: none
+      }
+
+      .main {
+        padding: 20px 14px
+      }
+
+      .grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column
+      }
+    }
+
+    @media(max-width:520px) {
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr
+      }
+
+      .form-grid .full {
+        grid-column: auto
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="brand-mark">◷</div>
+      <h1>Sistem Jam Mata Kuliah</h1>
+      <p class="muted">Masuk untuk mengatur jadwal, teks LED, dan pengumuman suara.</p>
+      <form id="loginForm">
+        <label for="email">Email</label><input id="email" type="email" autocomplete="username" required
+          placeholder="email@contoh.com">
+        <label for="password">Password</label><input id="password" type="password" autocomplete="current-password"
+          required placeholder="Password Firebase">
+        <button style="width:100%;margin-top:18px" type="submit">Masuk ke Dashboard</button>
+      </form>
+      <p id="loginError" class="muted" style="color:#c23d55;margin:12px 0 0"></p>
+      <p class="muted" style="font-size:12px;margin:18px 0 0">Gunakan akun yang sudah dibuat di Firebase Authentication.
+      </p>
+    </div>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">◷</div>
+        <div><strong>Jam Kuliah Otomatis</strong><small>Panel Admin</small></div>
+      </div>
+      <nav class="nav" id="nav">
+        <button class="active" data-page="dashboard">▦　Dashboard</button>
+        <button data-page="jadwal">▤　Jadwal Mata Kuliah</button>
+        <button data-page="pengaturan">◷　Pengaturan</button>
+        <button data-page="manual">♫　Kontrol Manual</button>
+        <button data-page="perangkat">⌁　Perangkat</button>
+      </nav>
+      <div class="sidebar-foot"><button class="secondary" id="logoutBtn" style="width:100%">Keluar</button></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle" style="margin:0">Dashboard</h1>
+          <p class="muted">Kelola pengumuman otomatis melalui Firebase Realtime Database.</p>
+        </div>
+        <div class="row"><span id="connectionPill" class="status-pill"><span class="dot"></span>
+            Menghubungkan...</span><button class="secondary" id="logoutTop">Keluar</button></div>
+      </header>
+
+      <section id="page-dashboard" class="section active">
+        <div class="grid">
+          <div class="card">
+            <div class="muted">Jumlah jadwal</div>
+            <div class="metric" id="metricSchedules">7</div>
+            <div class="metric-sub">Jadwal tersimpan di Firebase</div>
+          </div>
+          <div class="card">
+            <div class="muted">Mode sistem</div>
+            <div class="metric" id="metricMode">Otomatis</div>
+            <div class="metric-sub">Mode operasi perangkat</div>
+          </div>
+          <div class="card">
+            <div class="muted">Status ESP32</div>
+            <div class="metric" id="metricEsp">Belum terhubung</div>
+            <div class="metric-sub" id="espLastSeen">Menunggu laporan perangkat</div>
+          </div>
+        </div>
+        <div class="section-head">
+          <div>
+            <h2>Jadwal hari ini</h2>
+            <p class="muted">Daftar pengumuman yang tersimpan.</p>
+          </div><button data-goto="jadwal">Kelola jadwal</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Teks LED</th>
+                <th>Audio</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="dashboardSchedule"></tbody>
+          </table>
+        </div>
+        <div class="notice">Website ini mengirim perubahan ke Firebase. ESP32 perlu menjalankan program yang membaca
+          node <b>jadwal</b> dan <b>kontrol</b> agar perintah website benar-benar dijalankan oleh LED Matrix dan
+          DFPlayer.</div>
+      </section>
+
+      <section id="page-jadwal" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Jadwal Mata Kuliah</h2>
+            <p class="muted">Tambah, ubah, aktifkan, atau hapus jadwal.</p>
+          </div><button id="addScheduleBtn">+ Tambah Jadwal</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Teks LED</th>
+                <th>Nomor audio</th>
+                <th>Aktif</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleRows"></tbody>
+          </table>
+        </div>
+        <div id="scheduleEmpty" class="empty hidden">Belum ada jadwal.</div>
+      </section>
+
+      <section id="page-pengaturan" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Pengaturan Sistem</h2>
+            <p class="muted">Atur zona waktu dan volume pemutar suara.</p>
+          </div>
+        </div>
+        <div class="card" style="max-width:650px">
+          <form id="settingsForm">
+            <label for="timezone">Zona waktu</label><select id="timezone">
+              <option value="Asia/Jakarta">WIB — Asia/Jakarta</option>
+              <option value="Asia/Makassar">WITA — Asia/Makassar</option>
+              <option value="Asia/Jayapura">WIT — Asia/Jayapura</option>
+            </select>
+            <label for="volume">Volume DFPlayer (0–30)</label><input id="volume" type="number" min="0" max="30"
+              value="25" required>
+            <div class="row" style="margin-top:18px"><button type="submit">Simpan Pengaturan</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="page-manual" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Kontrol Manual</h2>
+            <p class="muted">Kirim teks dan audio ke ESP32 melalui Firebase.</p>
+          </div>
+        </div>
+        <div class="card" style="max-width:700px">
+          <form id="manualForm">
+            <label for="manualText">Teks yang ditampilkan di LED Matrix</label><textarea id="manualText" rows="3"
+              maxlength="300" placeholder="Contoh: SELAMAT DATANG DI KELAS"></textarea>
+            <label for="manualAudio">Nomor file audio di MicroSD</label><input id="manualAudio" type="number" min="0"
+              max="9999" value="1">
+            <p class="muted" style="font-size:12px">Nomor audio mengikuti penamaan file DFPlayer, misalnya 0001.mp3,
+              0002.mp3, dan seterusnya. Isi 0 jika hanya ingin mengubah teks.</p>
+            <button type="submit">Kirim Perintah Manual</button>
+          </form>
+          <div class="switchline">
+            <div><b>Mode otomatis</b>
+              <div class="muted" style="font-size:12px">Jalankan jadwal berdasarkan waktu RTC.</div>
+            </div><button id="autoModeBtn" class="secondary">Aktifkan Otomatis</button>
+          </div>
+        </div>
+        <div class="card danger-panel" style="max-width:700px;margin-top:16px">
+          <h3 style="color:var(--red)">Akhiri Paksa</h3>
+          <p class="muted">Mengirim perintah agar sistem menghentikan pengumuman/jadwal otomatis. Pastikan ESP32
+            diprogram untuk membaca perintah ini.</p>
+          <button class="danger" id="forceEndBtn">Akhiri Paksa Sekarang</button>
+          <button class="secondary" id="resumeBtn" style="margin-left:8px">Lanjutkan Sistem</button>
+        </div>
+      </section>
+
+      <section id="page-perangkat" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Status Perangkat</h2>
+            <p class="muted">Informasi terakhir yang dikirim ESP32 ke Firebase.</p>
+          </div>
+        </div>
+        <div class="card" style="max-width:650px">
+          <h3>ESP32</h3>
+          <div class="switchline"><span>Status koneksi</span><b id="deviceStatus">Belum terhubung</b></div>
+          <div class="switchline"><span>Terakhir online</span><b id="deviceLastSeen">—</b></div>
+          <p class="muted" style="font-size:12px;margin-top:14px">Agar status berubah menjadi online, firmware ESP32
+            harus memperbarui /perangkat/esp32/status dan /perangkat/esp32/terakhir_online secara berkala.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Firebase compat SDK: cocok untuk satu file HTML tanpa npm/build tools -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script>
+    /*
+      PENTING:
+      Isi firebaseConfig dengan konfigurasi Web App milik proyek Firebase Anda.
+      Ambil dari Firebase Console > Project settings > General > Your apps > SDK setup.
+    */
+    const firebaseConfig = {
+      apiKey: "AIzaSyCIR_gSe_6HDvl7ZgrQTM3I6ft4DoF9qew",
+      authDomain: "sistem-jam-mata-kuliah.firebaseapp.com",
+      projectId: "sistem-jam-mata-kuliah",
+      storageBucket: "sistem-jam-mata-kuliah.firebasestorage.app",
+      messagingSenderId: "67259892593",
+      appId: "1:67259892593:web:569e41fec98216c10becd0",
+      measurementId: "G-6GYZQZBSTN"
+    };
+
+    const $ = (id) => document.getElementById(id);
+    let db, auth, scheduleData = {};
+    const defaultSchedule = {
+      jadwal_1: { jam: "07:00", teks: "PEMBELAJARAN DIMULAI", audio: 1, aktif: true },
+      jadwal_2: { jam: "08:40", teks: "PERGANTIAN JAM", audio: 2, aktif: true },
+      jadwal_3: { jam: "10:20", teks: "PERGANTIAN JAM", audio: 2, aktif: true },
+      jadwal_4: { jam: "12:00", teks: "WAKTU ISTIRAHAT", audio: 3, aktif: true },
+      jadwal_5: { jam: "12:30", teks: "PEMBELAJARAN DIMULAI", audio: 4, aktif: true },
+      jadwal_6: { jam: "14:10", teks: "PERGANTIAN JAM", audio: 2, aktif: true },
+      jadwal_7: { jam: "15:20", teks: "PEMBELAJARAN SELESAI", audio: 5, aktif: true }
+    };
+    function toast(message) { $('toast').textContent = message; $('toast').classList.remove('hidden'); setTimeout(() => $('toast').classList.add('hidden'), 3500) }
+    function showLogin() { $('loginView').classList.remove('hidden'); $('appView').classList.add('hidden'); }
+    function showApp() { $('loginView').classList.add('hidden'); $('appView').classList.remove('hidden'); }
+    function configured() { return !Object.values(firebaseConfig).some(v => String(v).startsWith("GANTI_")) }
+    function initFirebase() {
+      if (!configured()) { $('loginError').textContent = "Konfigurasi Firebase belum diisi. Buka file index.html dan ganti nilai firebaseConfig sesuai proyek Anda."; return false; }
+      try { firebase.initializeApp(firebaseConfig); auth = firebase.auth(); db = firebase.database(); return true }
+      catch (e) { $('loginError').textContent = "Gagal menginisialisasi Firebase: " + e.message; return false }
+    }
+    function setPage(page) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      $('page-' + page).classList.add('active');
+      document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+      const titles = { dashboard: "Dashboard", jadwal: "Jadwal Mata Kuliah", pengaturan: "Pengaturan Sistem", manual: "Kontrol Manual", perangkat: "Status Perangkat" };
+      $('pageTitle').textContent = titles[page] || "Dashboard";
+    }
+    $('nav').addEventListener('click', e => { const b = e.target.closest('button[data-page]'); if (b) setPage(b.dataset.page) });
+    document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => setPage(b.dataset.goto)));
+    function listenData() {
+      db.ref('jadwal').on('value', snap => { scheduleData = snap.val() || {}; renderSchedules() });
+      db.ref('pengaturan').on('value', snap => { const v = snap.val() || {}; $('timezone').value = v.zona_waktu || 'Asia/Jakarta'; $('volume').value = v.volume ?? 25 });
+      db.ref('kontrol').on('value', snap => { const v = snap.val() || {}; $('metricMode').textContent = (v.mode || 'otomatis') === 'otomatis' ? 'Otomatis' : 'Manual' });
+      db.ref('perangkat/esp32').on('value', snap => { const v = snap.val() || {}; const online = v.status === 'online'; $('metricEsp').textContent = online ? 'Online' : 'Offline'; $('deviceStatus').textContent = online ? 'Online' : 'Offline'; $('espLastSeen').textContent = v.terakhir_online ? 'Terakhir online: ' + v.terakhir_online : 'Menunggu laporan perangkat'; $('deviceLastSeen').textContent = v.terakhir_online || '—'; $('connectionPill').innerHTML = '<span class="dot"></span> Firebase tersambung'; });
+    }
+    function renderSchedules() {
+      const rows = Object.entries(scheduleData).sort((a, b) => (a[1].jam || '').localeCompare(b[1].jam || ''));
+      $('metricSchedules').textContent = rows.length;
+      $('scheduleRows').innerHTML = rows.map(([id, v]) => `<tr><td><b>${esc(v.jam || '')}</b></td><td>${esc(v.teks || '')}</td><td>${Number(v.audio) || 0}</td><td>${v.aktif ? '<span class="tag">Aktif</span>' : '<span class="muted">Nonaktif</span>'}</td><td><div class="actions"><button class="secondary" onclick="editSchedule('${escAttr(id)}')">Edit</button><button class="danger" onclick="deleteSchedule('${escAttr(id)}')">Hapus</button></div></td></tr>`).join('');
+      $('dashboardSchedule').innerHTML = rows.map(([id, v]) => `<tr><td>${esc(v.jam || '')}</td><td>${esc(v.teks || '')}</td><td>${Number(v.audio) || 0}</td><td>${v.aktif ? '<span class="tag">Aktif</span>' : 'Nonaktif'}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">Belum ada jadwal.</td></tr>';
+      $('scheduleEmpty').classList.toggle('hidden', rows.length > 0);
+    }
+    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+    function escAttr(s) { return String(s).replace(/[^a-zA-Z0-9_-]/g, '') }
+    window.editSchedule = async id => { const v = scheduleData[id] || {}; const jam = prompt('Jam (HH:MM):', v.jam || '07:00'); if (jam === null) return; if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(jam)) { toast('Format jam harus HH:MM'); return } const teks = prompt('Teks LED:', v.teks || ''); if (teks === null) return; const audio = prompt('Nomor audio DFPlayer:', v.audio ?? 1); if (audio === null) return; const aktif = confirm('Jadwal aktif? Tekan OK untuk aktif, Cancel untuk nonaktif.'); try { await db.ref('jadwal/' + id).set({ jam, teks, audio: Number(audio) || 0, aktif }); toast('Jadwal berhasil diperbarui') } catch (e) { toast('Gagal: ' + e.message) } };
+    window.deleteSchedule = async id => { if (!confirm('Hapus jadwal ini?')) return; try { await db.ref('jadwal/' + id).remove(); toast('Jadwal dihapus') } catch (e) { toast('Gagal: ' + e.message) } };
+    $('addScheduleBtn').addEventListener('click', async () => { const jam = prompt('Jam baru (HH:MM):', '09:00'); if (jam === null) return; if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(jam)) { toast('Format jam harus HH:MM'); return } const teks = prompt('Teks LED:', 'PERGANTIAN JAM'); if (teks === null) return; const audio = prompt('Nomor audio DFPlayer:', '2'); if (audio === null) return; const id = 'jadwal_' + Date.now(); try { await db.ref('jadwal/' + id).set({ jam, teks, audio: Number(audio) || 0, aktif: true }); toast('Jadwal ditambahkan') } catch (e) { toast('Gagal: ' + e.message) } });
+    $('settingsForm').addEventListener('submit', async e => { e.preventDefault(); const volume = Number($('volume').value); if (volume < 0 || volume > 30) { toast('Volume harus 0 sampai 30'); return } try { await db.ref('pengaturan').update({ zona_waktu: $('timezone').value, volume }); toast('Pengaturan tersimpan') } catch (e) { toast('Gagal: ' + e.message) } });
+    $('manualForm').addEventListener('submit', async e => { e.preventDefault(); const teks = $('manualText').value.trim(), audio = Number($('manualAudio').value) || 0; if (!teks && audio === 0) { toast('Isi teks atau nomor audio terlebih dahulu'); return } try { await db.ref('kontrol/perintah_manual').set({ teks, audio, status: true, request_id: Date.now() }); await db.ref('kontrol').update({ mode: 'manual', akhiri_paksa: false }); toast('Perintah manual dikirim ke Firebase') } catch (e) { toast('Gagal: ' + e.message) } });
+    $('autoModeBtn').addEventListener('click', async () => { try { await db.ref('kontrol').update({ mode: 'otomatis', akhiri_paksa: false }); toast('Mode otomatis diaktifkan') } catch (e) { toast('Gagal: ' + e.message) } });
+    $('forceEndBtn').addEventListener('click', async () => { if (!confirm('Yakin ingin mengakhiri sistem secara paksa?')) return; try { await db.ref('kontrol').update({ akhiri_paksa: true, mode: 'manual' }); toast('Perintah akhiri paksa dikirim') } catch (e) { toast('Gagal: ' + e.message) } });
+    $('resumeBtn').addEventListener('click', async () => { try { await db.ref('kontrol').update({ akhiri_paksa: false, mode: 'otomatis' }); toast('Sistem diperintahkan melanjutkan mode otomatis') } catch (e) { toast('Gagal: ' + e.message) } });
+    async function logout() { try { await auth.signOut() } catch (e) { toast(e.message) } }
+    $('logoutBtn').addEventListener('click', logout); $('logoutTop').addEventListener('click', logout);
+    $('loginForm').addEventListener('submit', async e => { e.preventDefault(); $('loginError').textContent = ''; if (!auth) return; try { await auth.signInWithEmailAndPassword($('email').value.trim(), $('password').value); } catch (err) { $('loginError').textContent = err.message } });
+    if (initFirebase()) {
+      auth.onAuthStateChanged(user => { if (user) { showApp(); listenData() } else showLogin() });
+    }
+  </script>
+</body>
+
+</html>
