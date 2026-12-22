@@ -1,1252 +1,231 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Sistem Jam Mata Kuliah Otomatis</title>
-
   <style>
-    :root {
-      --bg: #f6f4fb;
-      --purple: #7655c9;
-      --purple-light: #eee8ff;
-      --ink: #29243a;
-      --muted: #817b91;
-      --line: #ece8f3;
-      --red: #d94b62;
-      --green: #23845b;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 15px/1.5 Arial, sans-serif;
-    }
-
-    button,
-    input,
-    select,
-    textarea {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 14px;
-      background: var(--purple);
-      color: white;
-      font-weight: 600;
-    }
-
-    button.secondary {
-      background: var(--purple-light);
-      color: var(--purple);
-    }
-
-    button.danger {
-      background: #fff0f1;
-      color: var(--red);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      margin: 13px 0 6px;
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: white;
-      color: var(--ink);
-    }
-
-    input:focus,
-    select:focus {
-      outline: 2px solid #7655c933;
-      border-color: var(--purple);
-    }
-
-    .login-wrap {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-    }
-
-    .login-card {
-      width: min(420px, 100%);
-      background: white;
-      padding: 30px;
-      border-radius: 20px;
-      box-shadow: 0 12px 32px #2b1f4d12;
-    }
-
-    .brand-mark {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      background: var(--purple-light);
-      color: var(--purple);
-      border-radius: 15px;
-      font-size: 25px;
-    }
-
-    .app {
-      display: grid;
-      grid-template-columns: 250px 1fr;
-      min-height: 100vh;
-    }
-
-    .sidebar {
-      background: white;
-      border-right: 1px solid var(--line);
-      padding: 24px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand small {
-      display: block;
-      color: var(--muted);
-    }
-
-    .nav {
-      display: grid;
-      gap: 6px;
-    }
-
-    .nav button {
-      background: transparent;
-      color: #625c70;
-      text-align: left;
-    }
-
-    .nav button.active,
-    .nav button:hover {
-      background: var(--purple-light);
-      color: var(--purple);
-    }
-
-    .sidebar-foot {
-      margin-top: auto;
-    }
-
-    .main {
-      width: 100%;
-      max-width: 1400px;
-      margin: auto;
-      padding: 30px;
-    }
-
-    .topbar,
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-    }
-
-    .topbar {
-      margin-bottom: 25px;
-    }
-
-    .topbar h1 {
-      margin: 0;
-    }
-
-    .topbar p {
-      margin: 4px 0 0;
-    }
-
-    .section {
-      display: none;
-    }
-
-    .section.active {
-      display: block;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .card {
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 8px 25px #2b1f4d08;
-    }
-
-    .metric {
-      font-size: 28px;
-      font-weight: 800;
-      margin: 8px 0;
-    }
-
-    .metric-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .section-head {
-      margin: 20px 0 15px;
-    }
-
-    .section-head h2 {
-      margin: 0 0 4px;
-    }
-
-    .section-head p {
-      margin: 0;
-    }
-
-    .table-wrap {
-      overflow: auto;
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-    }
-
-    table {
-      width: 100%;
-      min-width: 650px;
-      border-collapse: collapse;
-    }
-
-    th,
-    td {
-      padding: 13px 15px;
-      text-align: left;
-      border-bottom: 1px solid var(--line);
-    }
-
-    th {
-      background: #fbfaff;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    td {
-      font-size: 14px;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 4px 9px;
-      border-radius: 7px;
-      background: var(--purple-light);
-      color: var(--purple);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .actions {
-      display: flex;
-      gap: 7px;
-    }
-
-    .actions button {
-      padding: 7px 10px;
-      font-size: 12px;
-    }
-
-    .empty {
-      text-align: center;
-      padding: 25px;
-      color: var(--muted);
-    }
-
-    .switchline {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .switchline input {
-      width: 18px;
-      height: 18px;
-    }
-
-    .notice {
-      padding: 13px;
-      margin-top: 15px;
-      background: #fff8e8;
-      color: #8b641d;
-      border-radius: 10px;
-      font-size: 13px;
-    }
-
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: #19142899;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 1000;
-    }
-
-    .modal-box {
-      width: min(450px, 100%);
-      background: white;
-      border-radius: 18px;
-      padding: 25px;
-      box-shadow: 0 20px 60px #0003;
-    }
-
-    .modal-box h2 {
-      margin: 0 0 5px;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .toast {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      background: #29243a;
-      color: white;
-      padding: 13px 18px;
-      border-radius: 12px;
-      z-index: 1100;
-    }
-
-    .status-pill {
-      background: #f0f8f4;
-      color: var(--green);
-      border-radius: 20px;
-      padding: 7px 12px;
-      font-size: 12px;
-    }
-
-    @media(max-width:850px) {
-      .app {
-        grid-template-columns: 1fr;
-      }
-
-      .sidebar {
-        padding: 14px;
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .nav {
-        display: flex;
-        overflow: auto;
-      }
-
-      .nav button {
-        white-space: nowrap;
-      }
-
-      .sidebar-foot {
-        display: none;
-      }
-
-      .main {
-        padding: 20px 14px;
-      }
-
-      .grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .topbar {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-    }
-
-    @media(max-width:520px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    :root{--bg:#f6f4fb;--panel:#fff;--ink:#29243a;--muted:#817b91;--purple:#7655c9;--purple2:#eee8ff;--line:#ece8f3;--red:#d94b62;--green:#23845b;--shadow:0 12px 32px rgba(43,31,77,.07)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+    button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--purple);color:white;font-weight:650}button.secondary{background:var(--purple2);color:var(--purple)}button.danger{background:#fff0f1;color:var(--red);border:1px solid #ffd6dc}button:disabled{opacity:.5;cursor:not-allowed}
+    .hidden{display:none!important}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}.login-card{width:min(420px,100%);background:white;padding:30px;border-radius:20px;box-shadow:var(--shadow)}.brand-mark{width:48px;height:48px;border-radius:15px;background:var(--purple2);display:grid;place-items:center;color:var(--purple);font-size:24px}
+    h1,h2,h3,p{margin-top:0}h1{font-size:24px;margin:16px 0 6px}h2{font-size:20px;margin-bottom:5px}h3{font-size:15px;margin-bottom:12px}.muted{color:var(--muted)}label{display:block;font-size:13px;color:var(--muted);font-weight:650;margin:12px 0 6px}
+    input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7655c91a}
+    .app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{background:#fff;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;gap:12px;align-items:center;padding:0 8px}.brand strong{display:block}.brand small{color:var(--muted)}.nav{display:grid;gap:6px}.nav button{background:transparent;color:#625c70;text-align:left;font-weight:600}.nav button.active,.nav button:hover{background:var(--purple2);color:var(--purple)}.sidebar-foot{margin-top:auto}.main{padding:30px;max-width:1400px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.topbar p{margin:3px 0 0}.status-pill{display:inline-flex;align-items:center;gap:7px;background:#f0f8f4;color:var(--green);padding:7px 11px;border-radius:999px;font-size:12px;font-weight:700}.dot{width:8px;height:8px;border-radius:50%;background:currentColor}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow)}.metric{font-size:28px;font-weight:800;margin:8px 0 2px}.metric-sub{font-size:12px;color:var(--muted)}.section{display:none}.section.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 15px;flex-wrap:wrap}.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted);background:#fbfaff}td{font-size:14px}.tag{display:inline-block;background:var(--purple2);color:var(--purple);padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700}.tag.break{background:#fff4e5;color:#b45309}.actions{display:flex;gap:7px}.actions button{padding:7px 10px;font-size:12px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.form-grid .full{grid-column:1/-1}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.switchline{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.switchline input{width:18px;height:18px}.notice{padding:12px 14px;border-radius:11px;background:#fff8e8;color:#8b641d;font-size:13px;margin:16px 0}.danger-panel{border:1px solid #ffd6dc;background:#fffafb}.empty{padding:30px;text-align:center;color:var(--muted)}.toast{position:fixed;right:20px;bottom:20px;background:#29243a;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:10;max-width:min(420px,calc(100vw - 40px))}
+    @media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:14px}.brand{padding:0}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.sidebar-foot{display:none}.main{padding:20px 14px}.grid{grid-template-columns:1fr 1fr}.topbar{align-items:flex-start;flex-direction:column}}
+    @media(max-width:520px){.grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}}
   </style>
 </head>
-
 <body>
-
-  <!-- LOGIN -->
-  <div id="loginView" class="login-wrap">
-    <div class="login-card">
-      <div class="brand-mark">◷</div>
-      <h2>Sistem Jam Mata Kuliah</h2>
-      <p class="muted">Masuk untuk mengatur jadwal otomatis.</p>
-
-      <form id="loginForm">
-        <label>Email</label>
-        <input id="email" type="email" required placeholder="Email Firebase">
-
-        <label>Password</label>
-        <input id="password" type="password" required placeholder="Password">
-
-        <button type="submit" style="width:100%;margin-top:18px">
-          Masuk ke Dashboard
-        </button>
-      </form>
-      <p id="loginError" style="color:var(--red)"></p>
-    </div>
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="brand-mark">◷</div>
+    <h1>Sistem Jam Mata Kuliah</h1>
+    <p class="muted">Masuk untuk mengatur jadwal, teks LED, dan pengumuman suara.</p>
+    <form id="loginForm">
+      <label for="email">Email</label><input id="email" type="email" autocomplete="username" required placeholder="email@contoh.com">
+      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Password Firebase">
+      <button style="width:100%;margin-top:18px" type="submit">Masuk ke Dashboard</button>
+    </form>
+    <p id="loginError" class="muted" style="color:#c23d55;margin:12px 0 0"></p>
+    <p class="muted" style="font-size:12px;margin:18px 0 0">Gunakan akun yang sudah dibuat di Firebase Authentication.</p>
   </div>
+</div>
 
-  <!-- APLIKASI -->
-  <div id="appView" class="app hidden">
+<div id="appView" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">◷</div><div><strong>Jam Kuliah Otomatis</strong><small>Panel Admin</small></div></div>
+    <nav class="nav" id="nav">
+      <button class="active" data-page="dashboard">▦　Dashboard</button>
+      <button data-page="jadwal">▤　Jadwal Mata Kuliah</button>
+      <button data-page="istirahat">☕　Istirahat</button>
+      <button data-page="pengaturan">◷　Pengaturan</button>
+      <button data-page="manual">♫　Kontrol Manual</button>
+      <button data-page="perangkat">⌁　Perangkat</button>
+    </nav>
+    <div class="sidebar-foot"><button class="secondary" id="logoutBtn" style="width:100%">Keluar</button></div>
+  </aside>
 
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-mark">◷</div>
+  <main class="main">
+    <header class="topbar">
+      <div><h1 id="pageTitle" style="margin:0">Dashboard</h1><p class="muted">Kelola pengumuman otomatis melalui Firebase Realtime Database.</p></div>
+      <div class="row"><span id="connectionPill" class="status-pill"><span class="dot"></span> Menghubungkan...</span><button class="secondary" id="logoutTop">Keluar</button></div>
+    </header>
+
+    <section id="page-dashboard" class="section active">
+      <div class="grid">
+        <div class="card"><div class="muted">Jumlah jadwal</div><div class="metric" id="metricSchedules">7</div><div class="metric-sub">Jadwal tersimpan di Firebase</div></div>
+        <div class="card"><div class="muted">Mode sistem</div><div class="metric" id="metricMode">Otomatis</div><div class="metric-sub">Mode operasi perangkat</div></div>
+        <div class="card"><div class="muted">Status ESP32</div><div class="metric" id="metricEsp">Belum terhubung</div><div class="metric-sub" id="espLastSeen">Menunggu laporan perangkat</div></div>
+      </div>
+      <div class="section-head"><div><h2>Jadwal hari ini</h2><p class="muted">Daftar pengumuman yang tersimpan.</p></div><button data-goto="jadwal">Kelola jadwal</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Teks LED</th><th>Audio</th><th>Status</th></tr></thead><tbody id="dashboardSchedule"></tbody></table></div>
+      <div class="notice">Website ini mengirim perubahan ke Firebase. ESP32 perlu menjalankan program yang membaca node <b>jadwal</b> dan <b>kontrol</b> agar perintah website benar-benar dijalankan oleh LED Matrix dan DFPlayer.</div>
+    </section>
+
+    <section id="page-jadwal" class="section">
+      <div class="section-head"><div><h2>Jadwal Mata Kuliah</h2><p class="muted">Tambah, ubah, aktifkan, atau hapus jadwal.</p></div><button id="addScheduleBtn">+ Tambah Jadwal</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Teks LED</th><th>Nomor audio</th><th>Aktif</th><th>Aksi</th></tr></thead><tbody id="scheduleRows"></tbody></table></div>
+      <div id="scheduleEmpty" class="empty hidden">Belum ada jadwal.</div>
+    </section>
+
+    <section id="page-istirahat" class="section">
+      <div class="section-head">
         <div>
-          <strong>Jam Kuliah Otomatis</strong>
-          <small>Panel Admin</small>
+          <h2>Jadwal Istirahat</h2>
+          <p class="muted">Pengumuman waktu istirahat menggunakan suara <b>0002.mp3</b> (audio nomor <b>2</b>).</p>
+        </div>
+        <div class="row">
+          <button class="secondary" id="playBreakNowBtn">♫ Putar Suara 0002 Sekarang</button>
+          <button id="addBreakBtn">+ Tambah Jadwal Istirahat</button>
         </div>
       </div>
-
-      <nav class="nav" id="nav">
-        <button class="active" data-page="dashboard">▦ Dashboard</button>
-        <button data-page="jadwal">▤ Jadwal Mata Kuliah</button>
-        <button data-page="pengaturan">◷ Pengaturan</button>
-        <button data-page="manual">♫ Kontrol Manual</button>
-        <button data-page="perangkat">⌁ Perangkat</button>
-      </nav>
-
-      <div class="sidebar-foot">
-        <button class="secondary" id="logoutBtn" style="width:100%">
-          Keluar
-        </button>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Waktu</th><th>Teks LED</th><th>Audio</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="breakRows"></tbody>
+        </table>
       </div>
-    </aside>
-
-    <main class="main">
-
-      <header class="topbar">
-        <div>
-          <h1 id="pageTitle">Dashboard</h1>
-          <p class="muted">Kelola pengumuman otomatis melalui Firebase.</p>
-        </div>
-        <div>
-          <span class="status-pill" id="connectionPill">
-            Menghubungkan...
-          </span>
-          <button class="secondary" id="logoutTop">Keluar</button>
-        </div>
-      </header>
-
-      <!-- DASHBOARD -->
-      <section id="page-dashboard" class="section active">
-        <div class="grid">
-          <div class="card">
-            <div class="muted">Jumlah jadwal</div>
-            <div class="metric" id="metricSchedules">0</div>
-            <div class="metric-sub">Jadwal tersimpan di Firebase</div>
-          </div>
-
-          <div class="card">
-            <div class="muted">Mode sistem</div>
-            <div class="metric" id="metricMode">Otomatis</div>
-            <div class="metric-sub">Mode operasi perangkat</div>
-          </div>
-
-          <div class="card">
-            <div class="muted">Status ESP32</div>
-            <div class="metric" id="metricEsp">Offline</div>
-            <div class="metric-sub" id="espLastSeen">Menunggu perangkat</div>
-          </div>
-        </div>
-
-        <div class="section-head">
-          <div>
-            <h2>Jadwal Hari Ini</h2>
-            <p class="muted">Daftar seluruh pengumuman.</p>
-          </div>
-          <button data-goto="jadwal">Kelola Jadwal</button>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Waktu</th>
-                <th>Jenis Jadwal</th>
-                <th>Pengumuman</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="dashboardSchedule"></tbody>
-          </table>
-        </div>
-
-        <div class="notice">
-          Perubahan jadwal disimpan ke Firebase. ESP32 harus membaca
-          node jadwal agar pengumuman dijalankan secara otomatis.
-        </div>
-      </section>
-
-      <!-- JADWAL -->
-      <section id="page-jadwal" class="section">
-
-        <!-- JADWAL MASUK -->
-        <div class="card">
-          <div class="section-head">
-            <div>
-              <h2>Jadwal Masuk</h2>
-              <p class="muted">
-                Pengumuman ketika pembelajaran akan dimulai.
-              </p>
-            </div>
-            <button id="addMasukBtn">+ Tambah Jadwal Masuk</button>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Waktu</th>
-                  <th>Pengumuman</th>
-                  <th>Audio</th>
-                  <th>Status</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="masukRows"></tbody>
-            </table>
-          </div>
-          <div id="masukEmpty" class="empty hidden">
-            Belum ada jadwal masuk.
-          </div>
-        </div>
-
-        <!-- JADWAL KELUAR -->
-        <div class="card">
-          <div class="section-head">
-            <div>
-              <h2>Jadwal Keluar</h2>
-              <p class="muted">
-                Pengumuman pergantian atau akhir jam pembelajaran.
-              </p>
-            </div>
-            <button id="addKeluarBtn">+ Tambah Jadwal Keluar</button>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Waktu</th>
-                  <th>Pengumuman</th>
-                  <th>Audio</th>
-                  <th>Status</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="keluarRows"></tbody>
-            </table>
-          </div>
-          <div id="keluarEmpty" class="empty hidden">
-            Belum ada jadwal keluar.
-          </div>
-        </div>
-      </section>
-
-      <!-- PENGATURAN -->
-      <section id="page-pengaturan" class="section">
-        <div class="card" style="max-width:650px">
-          <h2>Pengaturan Sistem</h2>
-
-          <form id="settingsForm">
-            <label>Zona Waktu</label>
-            <select id="timezone">
-              <option value="Asia/Jakarta">WIB - Asia/Jakarta</option>
-              <option value="Asia/Makassar">WITA - Asia/Makassar</option>
-              <option value="Asia/Jayapura">WIT - Asia/Jayapura</option>
-            </select>
-
-            <label>Volume DFPlayer (0-30)</label>
-            <input id="volume" type="number" min="0" max="30" value="25" required>
-
-            <button type="submit" style="margin-top:18px">
-              Simpan Pengaturan
-            </button>
-          </form>
-        </div>
-      </section>
-
-      <!-- KONTROL MANUAL -->
-      <section id="page-manual" class="section">
-        <div class="card" style="max-width:700px">
-          <h2>Kontrol Manual</h2>
-
-          <form id="manualForm">
-            <label>Teks LED Matrix</label>
-            <textarea id="manualText" rows="3" placeholder="Masukkan teks pengumuman"></textarea>
-
-            <label>Jenis Suara</label>
-            <select id="manualAudio">
-              <option value="0">Tanpa suara</option>
-              <option value="1">Pembelajaran akan dimulai</option>
-              <option value="2">Pergantian jam pembelajaran</option>
-            </select>
-
-            <button type="submit" style="margin-top:15px">
-              Kirim Perintah Manual
-            </button>
-          </form>
-
-          <div class="switchline">
-            <div>
-              <b>Mode Otomatis</b>
-              <div class="muted">Jalankan jadwal berdasarkan waktu RTC.</div>
-            </div>
-            <button id="autoModeBtn" class="secondary">
-              Aktifkan Otomatis
-            </button>
-          </div>
-        </div>
-
-        <div class="card" style="max-width:700px">
-          <h3>Akhiri Paksa</h3>
-          <p class="muted">
-            Menghentikan pengumuman otomatis melalui perintah Firebase.
-          </p>
-          <button class="danger" id="forceEndBtn">Akhiri Paksa</button>
-          <button class="secondary" id="resumeBtn">Lanjutkan Sistem</button>
-        </div>
-      </section>
-
-      <!-- PERANGKAT -->
-      <section id="page-perangkat" class="section">
-        <div class="card" style="max-width:650px">
-          <h2>Status Perangkat</h2>
-          <div class="switchline">
-            <span>Status ESP32</span>
-            <b id="deviceStatus">Offline</b>
-          </div>
-          <div class="switchline">
-            <span>Terakhir Online</span>
-            <b id="deviceLastSeen">-</b>
-          </div>
-        </div>
-      </section>
-
-    </main>
-  </div>
-
-  <!-- POPUP JADWAL -->
-  <div id="scheduleModal" class="modal-overlay hidden">
-    <div class="modal-box">
-      <h2 id="modalTitle">Tambah Jadwal</h2>
-      <p class="muted">Atur waktu dan jenis pengumuman suara.</p>
-
-      <form id="scheduleForm">
-
-        <label>Jenis Jadwal</label>
-        <select id="scheduleType" required>
-          <option value="masuk">Jadwal Masuk</option>
-          <option value="keluar">Jadwal Keluar</option>
-        </select>
-
-        <label>Waktu Pengumuman</label>
-        <input type="time" id="scheduleTime" required>
-
-        <label>Jenis Suara</label>
-        <select id="scheduleAudio" required>
-          <option value="1">
-            Pembelajaran akan dimulai (0001.mp3)
-          </option>
-          <option value="4">
-            Pergantian jam pembelajaran (0004.mp3)
-          </option>
-        </select>
-
-        <div class="switchline">
-          <span>Aktifkan Jadwal</span>
-          <input type="checkbox" id="scheduleActive" checked>
-        </div>
-
-        <div class="modal-actions">
-          <button type="button" class="secondary" id="cancelSchedule">
-            Batal
-          </button>
-          <button type="submit">Simpan Jadwal</button>
-        </div>
-
-      </form>
-    </div>
-  </div>
-
-  <div id="toast" class="toast hidden"></div>
-
-  <!-- FIREBASE -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-
-  <script>
-
-    // ====================================
-    // 1. KONFIGURASI FIREBASE
-    // ====================================
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyCIR_gSe_6HDvl7ZgrQTM3I6ft4DoF9qew",
-      authDomain: "sistem-jam-mata-kuliah.firebaseapp.com",
-      databaseURL: "https://sistem-jam-mata-kuliah-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "sistem-jam-mata-kuliah",
-      storageBucket: "sistem-jam-mata-kuliah.firebasestorage.app",
-      messagingSenderId: "67259892593",
-      appId: "1:67259892593:web:569e41fec98216c10becd0",
-      measurementId: "G-6GYZQZBSTN"
-    };
-
-    firebase.initializeApp(firebaseConfig);
-
-    const auth = firebase.auth();
-    const db = firebase.database();
-
-    const $ = id => document.getElementById(id);
-
-    let scheduleData = {};
-    let editingScheduleId = null;
-
-
-    // ====================================
-    // 2. NOTIFIKASI
-    // ====================================
-
-    function toast(message) {
-      $("toast").textContent = message;
-      $("toast").classList.remove("hidden");
-
-      setTimeout(() => {
-        $("toast").classList.add("hidden");
-      }, 3000);
-    }
-
-
-    // ====================================
-    // 3. LOGIN DAN LOGOUT
-    // ====================================
-
-    function showLogin() {
-      $("loginView").classList.remove("hidden");
-      $("appView").classList.add("hidden");
-    }
-
-    function showApp() {
-      $("loginView").classList.add("hidden");
-      $("appView").classList.remove("hidden");
-    }
-
-    $("loginForm").addEventListener("submit", async e => {
-      e.preventDefault();
-      $("loginError").textContent = "";
-
-      try {
-        await auth.signInWithEmailAndPassword(
-          $("email").value.trim(),
-          $("password").value
-        );
-      } catch (error) {
-        $("loginError").textContent = error.message;
-      }
-    });
-
-    async function logout() {
-      await auth.signOut();
-    }
-
-    $("logoutBtn").addEventListener("click", logout);
-    $("logoutTop").addEventListener("click", logout);
-
-
-    // ====================================
-    // 4. NAVIGASI MENU
-    // ====================================
-
-    function setPage(page) {
-      document.querySelectorAll(".section").forEach(section => {
-        section.classList.remove("active");
-      });
-
-      $("page-" + page).classList.add("active");
-
-      document.querySelectorAll("#nav button").forEach(button => {
-        button.classList.toggle("active", button.dataset.page === page);
-      });
-
-      const titles = {
-        dashboard: "Dashboard",
-        jadwal: "Jadwal Mata Kuliah",
-        pengaturan: "Pengaturan Sistem",
-        manual: "Kontrol Manual",
-        perangkat: "Status Perangkat"
-      };
-
-      $("pageTitle").textContent = titles[page];
-    }
-
-    $("nav").addEventListener("click", e => {
-      const button = e.target.closest("button[data-page]");
-      if (button) setPage(button.dataset.page);
-    });
-
-    document.querySelectorAll("[data-goto]").forEach(button => {
-      button.addEventListener("click", () => {
-        setPage(button.dataset.goto);
-      });
-    });
-
-
-    // ====================================
-    // 5. MENGAMBIL DATA FIREBASE
-    // ====================================
-
-    function getJenis(data) {
-      // Untuk jadwal lama yang belum memiliki field jenis.
-      return data.jenis || (Number(data.audio) === 1 ? "masuk" : "keluar");
-    }
-
-    function audioLabel(data) {
-      return Number(data.audio) === 1
-        ? "Pembelajaran dimulai"
-        : "Pergantian jam";
-    }
-
-    function esc(value) {
-      return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[char]);
-    }
-
-    function escAttr(value) {
-      return String(value).replace(/[^a-zA-Z0-9_-]/g, "");
-    }
-
-    function listenData() {
-
-      db.ref("jadwal").on("value", snapshot => {
-        scheduleData = snapshot.val() || {};
-        renderSchedules();
-      });
-
-      db.ref("pengaturan").on("value", snapshot => {
-        const data = snapshot.val() || {};
-
-        $("timezone").value = data.zona_waktu || "Asia/Jakarta";
-        $("volume").value = data.volume ?? 25;
-      });
-
-      db.ref("kontrol").on("value", snapshot => {
-        const data = snapshot.val() || {};
-
-        $("metricMode").textContent =
-          data.mode === "manual" ? "Manual" : "Otomatis";
-      });
-
-      db.ref("perangkat/esp32").on("value", snapshot => {
-        const data = snapshot.val() || {};
-        const online = data.status === "online";
-
-        $("metricEsp").textContent = online ? "Online" : "Offline";
-        $("deviceStatus").textContent = online ? "Online" : "Offline";
-
-        $("espLastSeen").textContent =
-          data.terakhir_online || "Menunggu perangkat";
-
-        $("deviceLastSeen").textContent =
-          data.terakhir_online || "-";
-
-        $("connectionPill").textContent = "Firebase tersambung";
-      });
-
-    }
-
-
-    // ====================================
-    // 6. MENAMPILKAN JADWAL
-    // ====================================
-
-    function renderSchedules() {
-
-      const rows = Object.entries(scheduleData)
-        .sort((a, b) => (a[1].jam || "").localeCompare(b[1].jam || ""));
-
-      $("metricSchedules").textContent = rows.length;
-
-      const masuk = rows.filter(([id, data]) => {
-        return getJenis(data) === "masuk";
-      });
-
-      const keluar = rows.filter(([id, data]) => {
-        return getJenis(data) === "keluar";
-      });
-
-      function buatBaris(items) {
-        return items.map(([id, data]) => `
-      <tr>
-        <td><b>${esc(data.jam || "")}</b></td>
-        <td>${esc(data.teks || audioLabel(data))}</td>
-        <td>${audioLabel(data)} (000${Number(data.audio)}.mp3)</td>
-        <td>
-          ${data.aktif !== false
-            ? '<span class="tag">Aktif</span>'
-            : '<span class="muted">Nonaktif</span>'
-          }
-        </td>
-        <td>
-          <div class="actions">
-            <button class="secondary"
-              onclick="editSchedule('${escAttr(id)}')">
-              Edit
-            </button>
-            <button class="danger"
-              onclick="deleteSchedule('${escAttr(id)}')">
-              Hapus
-            </button>
-          </div>
-        </td>
-      </tr>
-    `).join("");
-      }
-
-      $("masukRows").innerHTML = buatBaris(masuk);
-      $("keluarRows").innerHTML = buatBaris(keluar);
-
-      $("masukEmpty").classList.toggle("hidden", masuk.length > 0);
-      $("keluarEmpty").classList.toggle("hidden", keluar.length > 0);
-
-      $("dashboardSchedule").innerHTML = rows.map(([id, data]) => `
-    <tr>
-      <td>${esc(data.jam || "")}</td>
-      <td>${getJenis(data) === "masuk" ? "Masuk" : "Keluar"}</td>
-      <td>${esc(data.teks || audioLabel(data))}</td>
-      <td>${data.aktif !== false ? "Aktif" : "Nonaktif"}</td>
-    </tr>
-  `).join("") || `
-    <tr><td colspan="4" class="empty">Belum ada jadwal.</td></tr>
-  `;
-    }
-
-
-    // ====================================
-    // 7. POPUP TAMBAH DAN EDIT JADWAL
-    // ====================================
-
-    function openScheduleModal(jenis, id = null) {
-
-      editingScheduleId = id;
-
-      $("scheduleForm").reset();
-
-      $("scheduleType").value = jenis;
-      $("scheduleType").disabled = Boolean(id);
-
-      $("modalTitle").textContent = id
-        ? "Edit Jadwal " + (jenis === "masuk" ? "Masuk" : "Keluar")
-        : "Tambah Jadwal " + (jenis === "masuk" ? "Masuk" : "Keluar");
-
-      if (id) {
-
-        const data = scheduleData[id] || {};
-
-        $("scheduleTime").value = data.jam || "07:00";
-        $("scheduleAudio").value =
-          String(Number(data.audio) === 1 ? 1 : 2);
-
-        $("scheduleActive").checked = data.aktif !== false;
-
-      } else {
-
-        $("scheduleTime").value =
-          jenis === "masuk" ? "07:00" : "15:30";
-
-        $("scheduleAudio").value =
-          jenis === "masuk" ? "1" : "2";
-
-        $("scheduleActive").checked = true;
-      }
-
-      $("scheduleModal").classList.remove("hidden");
-    }
-
-    function closeScheduleModal() {
-      $("scheduleModal").classList.add("hidden");
-      $("scheduleType").disabled = false;
-      editingScheduleId = null;
-    }
-
-    $("addMasukBtn").addEventListener("click", () => {
-      openScheduleModal("masuk");
-    });
-
-    $("addKeluarBtn").addEventListener("click", () => {
-      openScheduleModal("keluar");
-    });
-
-    $("cancelSchedule").addEventListener("click", closeScheduleModal);
-
-    $("scheduleModal").addEventListener("click", e => {
-      if (e.target.id === "scheduleModal") {
-        closeScheduleModal();
-      }
-    });
-
-    window.editSchedule = id => {
-      const data = scheduleData[id] || {};
-      openScheduleModal(getJenis(data), id);
-    };
-
-
-    // ====================================
-    // 8. SIMPAN JADWAL KE FIREBASE
-    // ====================================
-
-    $("scheduleForm").addEventListener("submit", async e => {
-
-      e.preventDefault();
-
-      const isEditing = Boolean(editingScheduleId);
-
-      const jenis = $("scheduleType").value;
-      const jam = $("scheduleTime").value;
-      const audio = Number($("scheduleAudio").value);
-      const aktif = $("scheduleActive").checked;
-
-      const teks = audio === 1
-        ? "PEMBELAJARAN AKAN DIMULAI"
-        : "PERGANTIAN JAM PEMBELAJARAN";
-
-      const id = editingScheduleId || "jadwal_" + Date.now();
-
-      try {
-
-        await db.ref("jadwal/" + id).set({
-          jam: jam,
-          jenis: jenis,
-          teks: teks,
-          audio: audio,
-          aktif: aktif
-        });
-
-        closeScheduleModal();
-
-        toast(isEditing
-          ? "Jadwal berhasil diperbarui"
-          : "Jadwal berhasil ditambahkan");
-
-      } catch (error) {
-        toast("Gagal menyimpan: " + error.message);
-      }
-
-    });
-
-
-    // ====================================
-    // 9. HAPUS JADWAL
-    // ====================================
-
-    window.deleteSchedule = async id => {
-
-      if (!confirm("Yakin ingin menghapus jadwal ini?")) return;
-
-      try {
-        await db.ref("jadwal/" + id).remove();
-        toast("Jadwal berhasil dihapus");
-      } catch (error) {
-        toast("Gagal menghapus: " + error.message);
-      }
-
-    };
-
-
-    // ====================================
-    // 10. PENGATURAN SISTEM
-    // ====================================
-
-    $("settingsForm").addEventListener("submit", async e => {
-
-      e.preventDefault();
-
-      const volume = Number($("volume").value);
-
-      if (volume < 0 || volume > 30) {
-        toast("Volume harus antara 0 sampai 30");
-        return;
-      }
-
-      try {
-
-        await db.ref("pengaturan").update({
-          zona_waktu: $("timezone").value,
-          volume: volume
-        });
-
-        toast("Pengaturan berhasil disimpan");
-
-      } catch (error) {
-        toast("Gagal: " + error.message);
-      }
-
-    });
-
-
-    // ====================================
-    // 11. KONTROL MANUAL
-    // ====================================
-
-    $("manualForm").addEventListener("submit", async e => {
-
-      e.preventDefault();
-
-      const audio = Number($("manualAudio").value);
-      let teks = $("manualText").value.trim();
-
-      if (!teks && audio === 0) {
-        toast("Masukkan teks atau pilih suara");
-        return;
-      }
-
-      if (audio === 1) {
-        teks = teks || "PEMBELAJARAN AKAN DIMULAI";
-      } else if (audio === 2) {
-        teks = teks || "PERGANTIAN JAM PEMBELAJARAN";
-      }
-
-      try {
-
-        await db.ref("kontrol/perintah_manual").set({
-          teks: teks,
-          audio: audio,
-          status: true,
-          request_id: Date.now()
-        });
-
-        await db.ref("kontrol").update({
-          mode: "manual",
-          akhiri_paksa: false
-        });
-
-        toast("Perintah manual dikirim");
-
-      } catch (error) {
-        toast("Gagal: " + error.message);
-      }
-
-    });
-
-    $("autoModeBtn").addEventListener("click", async () => {
-
-      try {
-        await db.ref("kontrol").update({
-          mode: "otomatis",
-          akhiri_paksa: false
-        });
-
-        toast("Mode otomatis diaktifkan");
-
-      } catch (error) {
-        toast("Gagal: " + error.message);
-      }
-
-    });
-
-    $("forceEndBtn").addEventListener("click", async () => {
-
-      if (!confirm("Yakin ingin mengakhiri sistem?")) return;
-
-      try {
-        await db.ref("kontrol").update({
-          akhiri_paksa: true,
-          mode: "manual"
-        });
-
-        toast("Perintah akhiri paksa dikirim");
-
-      } catch (error) {
-        toast("Gagal: " + error.message);
-      }
-
-    });
-
-    $("resumeBtn").addEventListener("click", async () => {
-
-      try {
-        await db.ref("kontrol").update({
-          akhiri_paksa: false,
-          mode: "otomatis"
-        });
-
-        toast("Sistem dilanjutkan");
-
-      } catch (error) {
-        toast("Gagal: " + error.message);
-      }
-
-    });
-
-
-    // ====================================
-    // 12. CEK STATUS LOGIN
-    // ====================================
-
-    auth.onAuthStateChanged(user => {
-
-      if (user) {
-        showApp();
-        listenData();
-      } else {
-        showLogin();
-      }
-
-    });
-
-  </script>
+      <div id="breakEmpty" class="empty hidden">Belum ada jadwal istirahat. Klik <b>+ Tambah Jadwal Istirahat</b> untuk menambahkan.</div>
+      <div class="notice">Semua jadwal istirahat di menu ini otomatis memakai <b>audio: 2 (0002.mp3)</b> dan disimpan ke node <b>jadwal</b> di Firebase sehingga langsung terbaca oleh ESP32.</div>
+    </section>
+
+    <section id="page-pengaturan" class="section">
+      <div class="section-head"><div><h2>Pengaturan Sistem</h2><p class="muted">Atur zona waktu dan volume pemutar suara.</p></div></div>
+      <div class="card" style="max-width:650px">
+        <form id="settingsForm">
+          <label for="timezone">Zona waktu</label><select id="timezone"><option value="Asia/Jakarta">WIB — Asia/Jakarta</option><option value="Asia/Makassar">WITA — Asia/Makassar</option><option value="Asia/Jayapura">WIT — Asia/Jayapura</option></select>
+          <label for="volume">Volume DFPlayer (0–30)</label><input id="volume" type="number" min="0" max="30" value="25" required>
+          <div class="row" style="margin-top:18px"><button type="submit">Simpan Pengaturan</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="page-manual" class="section">
+      <div class="section-head"><div><h2>Kontrol Manual</h2><p class="muted">Kirim teks dan audio ke ESP32 melalui Firebase.</p></div></div>
+      <div class="card" style="max-width:700px">
+        <form id="manualForm">
+          <label for="manualText">Teks yang ditampilkan di LED Matrix</label><textarea id="manualText" rows="3" maxlength="300" placeholder="Contoh: SELAMAT DATANG DI KELAS"></textarea>
+          <label for="manualAudio">Nomor file audio di MicroSD</label><input id="manualAudio" type="number" min="0" max="9999" value="1">
+          <p class="muted" style="font-size:12px">Nomor audio mengikuti penamaan file DFPlayer, misalnya 0001.mp3, 0002.mp3, dan seterusnya. Isi 0 jika hanya ingin mengubah teks.</p>
+          <button type="submit">Kirim Perintah Manual</button>
+        </form>
+        <div class="switchline"><div><b>Mode otomatis</b><div class="muted" style="font-size:12px">Jalankan jadwal berdasarkan waktu RTC.</div></div><button id="autoModeBtn" class="secondary">Aktifkan Otomatis</button></div>
+      </div>
+      <div class="card danger-panel" style="max-width:700px;margin-top:16px">
+        <h3 style="color:var(--red)">Akhiri Paksa</h3>
+        <p class="muted">Mengirim perintah agar sistem menghentikan pengumuman/jadwal otomatis. Pastikan ESP32 diprogram untuk membaca perintah ini.</p>
+        <button class="danger" id="forceEndBtn">Akhiri Paksa Sekarang</button>
+        <button class="secondary" id="resumeBtn" style="margin-left:8px">Lanjutkan Sistem</button>
+      </div>
+    </section>
+
+    <section id="page-perangkat" class="section">
+      <div class="section-head"><div><h2>Status Perangkat</h2><p class="muted">Informasi terakhir yang dikirim ESP32 ke Firebase.</p></div></div>
+      <div class="card" style="max-width:650px">
+        <h3>ESP32</h3><div class="switchline"><span>Status koneksi</span><b id="deviceStatus">Belum terhubung</b></div>
+        <div class="switchline"><span>Terakhir online</span><b id="deviceLastSeen">—</b></div>
+        <p class="muted" style="font-size:12px;margin-top:14px">Agar status berubah menjadi online, firmware ESP32 harus memperbarui /perangkat/esp32/status dan /perangkat/esp32/terakhir_online secara berkala.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<!-- Firebase compat SDK: cocok untuk satu file HTML tanpa npm/build tools -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCIR_gSe_6HDvl7ZgrQTM3I6ft4DoF9qew",
+  authDomain: "sistem-jam-mata-kuliah.firebaseapp.com",
+  databaseURL: "https://sistem-jam-mata-kuliah-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "sistem-jam-mata-kuliah",
+  storageBucket: "sistem-jam-mata-kuliah.firebasestorage.app",
+  messagingSenderId: "67259892593",
+  appId: "1:67259892593:web:569e41fec98216c10becd0",
+  measurementId: "G-6GYZQZBSTN"
+};
+
+const $ = (id) => document.getElementById(id);
+let db, auth, scheduleData = {};
+
+function audioLabel(num){
+  const n = Number(num) || 0;
+  if(n === 1) return "Pembelajaran dimulai (0001.mp3)";
+  if(n === 2) return "Waktunya istirahat (0002.mp3)";
+  if(n === 3) return "Pembelajaran selesai (0003.mp3)";
+  if(n === 4) return "Pergantian pembelajaran (0004.mp3)";
+  if(n === 0) return "Tanpa suara (0)";
+  return `Audio (${String(n).padStart(4,'0')}.mp3)`;
+}
+
+function toast(message){$('toast').textContent=message;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3500)}
+function showLogin(){ $('loginView').classList.remove('hidden'); $('appView').classList.add('hidden'); }
+function showApp(){ $('loginView').classList.add('hidden'); $('appView').classList.remove('hidden'); }
+function configured(){return !Object.values(firebaseConfig).some(v=>String(v).startsWith("GANTI_"))}
+function initFirebase(){
+  if(!configured()){ $('loginError').textContent="Konfigurasi Firebase belum diisi. Buka file index.html dan ganti nilai firebaseConfig sesuai proyek Anda."; return false; }
+  try{firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.database();return true}
+  catch(e){$('loginError').textContent="Gagal menginisialisasi Firebase: "+e.message;return false}
+}
+function setPage(page){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  $('page-'+page).classList.add('active');
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  const titles={dashboard:"Dashboard",jadwal:"Jadwal Mata Kuliah",istirahat:"Jadwal Istirahat",pengaturan:"Pengaturan Sistem",manual:"Kontrol Manual",perangkat:"Status Perangkat"};
+  $('pageTitle').textContent=titles[page]||"Dashboard";
+}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)setPage(b.dataset.page)});
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.goto)));
+
+function listenData(){
+  db.ref('jadwal').on('value',snap=>{scheduleData=snap.val()||{};renderSchedules()});
+  db.ref('pengaturan').on('value',snap=>{const v=snap.val()||{};$('timezone').value=v.zona_waktu||'Asia/Jakarta';$('volume').value=v.volume??25});
+  db.ref('kontrol').on('value',snap=>{const v=snap.val()||{};$('metricMode').textContent=(v.mode||'otomatis')==='otomatis'?'Otomatis':'Manual'});
+  db.ref('perangkat/esp32').on('value',snap=>{const v=snap.val()||{};const online=v.status==='online';$('metricEsp').textContent=online?'Online':'Offline';$('deviceStatus').textContent=online?'Online':'Offline';$('espLastSeen').textContent=v.terakhir_online?'Terakhir online: '+v.terakhir_online:'Menunggu laporan perangkat';$('deviceLastSeen').textContent=v.terakhir_online||'—';$('connectionPill').innerHTML='<span class="dot"></span> Firebase tersambung';});
+}
+
+function renderSchedules(){
+  const rows=Object.entries(scheduleData).sort((a,b)=>(a[1].jam||'').localeCompare(b[1].jam||''));
+  $('metricSchedules').textContent=rows.length;
+  $('scheduleRows').innerHTML=rows.map(([id,v])=>`<tr><td><b>${esc(v.jam||'')}</b></td><td>${esc(v.teks||'')}</td><td>${esc(audioLabel(v.audio))}</td><td>${v.aktif?'<span class="tag">Aktif</span>':'<span class="muted">Nonaktif</span>'}</td><td><div class="actions"><button class="secondary" onclick="editSchedule('${escAttr(id)}')">Edit</button><button class="danger" onclick="deleteSchedule('${escAttr(id)}')">Hapus</button></div></td></tr>`).join('');
+  $('dashboardSchedule').innerHTML=rows.map(([id,v])=>`<tr><td>${esc(v.jam||'')}</td><td>${esc(v.teks||'')}</td><td>${esc(audioLabel(v.audio))}</td><td>${v.aktif?'<span class="tag">Aktif</span>':'Nonaktif'}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Belum ada jadwal.</td></tr>';
+  $('scheduleEmpty').classList.toggle('hidden',rows.length>0);
+
+  // Filter khusus menu Istirahat (jenis === 'istirahat' atau memakai audio 0002.mp3)
+  const breakRows=rows.filter(([id,v])=>v.jenis==='istirahat'||Number(v.audio)===2);
+  $('breakRows').innerHTML=breakRows.map(([id,v])=>`<tr><td><b>${esc(v.jam||'')}</b></td><td>${esc(v.teks||'')}</td><td><span class="tag break">${esc(audioLabel(2))}</span></td><td>${v.aktif?'<span class="tag">Aktif</span>':'<span class="muted">Nonaktif</span>'}</td><td><div class="actions"><button class="secondary" onclick="editBreak('${escAttr(id)}')">Edit</button><button class="danger" onclick="deleteSchedule('${escAttr(id)}')">Hapus</button></div></td></tr>`).join('');
+  $('breakEmpty').classList.toggle('hidden',breakRows.length>0);
+}
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escAttr(s){return String(s).replace(/[^a-zA-Z0-9_-]/g,'')}
+
+window.editSchedule=async id=>{const v=scheduleData[id]||{};const jam=prompt('Jam (HH:MM):',v.jam||'07:00');if(jam===null)return;if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(jam)){toast('Format jam harus HH:MM');return}const teks=prompt('Teks LED:',v.teks||'');if(teks===null)return;const audio=prompt('Nomor audio DFPlayer:',v.audio??1);if(audio===null)return;const aktif=confirm('Jadwal aktif? Tekan OK untuk aktif, Cancel untuk nonaktif.');try{await db.ref('jadwal/'+id).set({jam,teks,audio:Number(audio)||0,aktif,jenis:v.jenis||'umum'});toast('Jadwal berhasil diperbarui')}catch(e){toast('Gagal: '+e.message)}};
+
+window.editBreak=async id=>{const v=scheduleData[id]||{};const jam=prompt('Jam istirahat (HH:MM):',v.jam||'12:00');if(jam===null)return;if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(jam)){toast('Format jam harus HH:MM');return}const teks=prompt('Teks LED:',v.teks||'WAKTUNYA ISTIRAHAT');if(teks===null)return;const aktif=confirm('Jadwal istirahat aktif? Tekan OK untuk aktif, Cancel untuk nonaktif.');try{await db.ref('jadwal/'+id).set({jam,teks,audio:2,aktif,jenis:'istirahat'});toast('Jadwal istirahat berhasil diperbarui (0002.mp3)')}catch(e){toast('Gagal: '+e.message)}};
+
+window.deleteSchedule=async id=>{if(!confirm('Hapus jadwal ini?'))return;try{await db.ref('jadwal/'+id).remove();toast('Jadwal dihapus')}catch(e){toast('Gagal: '+e.message)}};
+
+$('addScheduleBtn').addEventListener('click',async()=>{const jam=prompt('Jam baru (HH:MM):','09:00');if(jam===null)return;if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(jam)){toast('Format jam harus HH:MM');return}const teks=prompt('Teks LED:','PERGANTIAN JAM');if(teks===null)return;const audio=prompt('Nomor audio DFPlayer:','4');if(audio===null)return;const id='jadwal_'+Date.now();try{await db.ref('jadwal/'+id).set({jam,teks,audio:Number(audio)||0,aktif:true,jenis:'umum'});toast('Jadwal ditambahkan')}catch(e){toast('Gagal: '+e.message)}});
+
+$('addBreakBtn').addEventListener('click',async()=>{const jam=prompt('Jam istirahat (HH:MM):','12:00');if(jam===null)return;if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(jam)){toast('Format jam harus HH:MM');return}const teks=prompt('Teks LED:','WAKTUNYA ISTIRAHAT');if(teks===null)return;const id='istirahat_'+Date.now();try{await db.ref('jadwal/'+id).set({jam,teks,audio:2,aktif:true,jenis:'istirahat'});toast('Jadwal istirahat ditambahkan (suara 0002.mp3)')}catch(e){toast('Gagal: '+e.message)}});
+
+$('playBreakNowBtn').addEventListener('click',async()=>{try{await db.ref('kontrol/perintah_manual').set({teks:'WAKTUNYA ISTIRAHAT',audio:2,status:true,request_id:Date.now()});await db.ref('kontrol').update({mode:'manual',akhiri_paksa:false});toast('Suara istirahat (0002.mp3) dikirim ke ESP32')}catch(e){toast('Gagal: '+e.message)}});
+
+$('settingsForm').addEventListener('submit',async e=>{e.preventDefault();const volume=Number($('volume').value);if(volume<0||volume>30){toast('Volume harus 0 sampai 30');return}try{await db.ref('pengaturan').update({zona_waktu:$('timezone').value,volume});toast('Pengaturan tersimpan')}catch(e){toast('Gagal: '+e.message)}});
+$('manualForm').addEventListener('submit',async e=>{e.preventDefault();const teks=$('manualText').value.trim(),audio=Number($('manualAudio').value)||0;if(!teks&&audio===0){toast('Isi teks atau nomor audio terlebih dahulu');return}try{await db.ref('kontrol/perintah_manual').set({teks,audio,status:true,request_id:Date.now()});await db.ref('kontrol').update({mode:'manual',akhiri_paksa:false});toast('Perintah manual dikirim ke Firebase')}catch(e){toast('Gagal: '+e.message)}});
+$('autoModeBtn').addEventListener('click',async()=>{try{await db.ref('kontrol').update({mode:'otomatis',akhiri_paksa:false});toast('Mode otomatis diaktifkan')}catch(e){toast('Gagal: '+e.message)}});
+$('forceEndBtn').addEventListener('click',async()=>{if(!confirm('Yakin ingin mengakhiri sistem secara paksa?'))return;try{await db.ref('kontrol').update({akhiri_paksa:true,mode:'manual'});toast('Perintah akhiri paksa dikirim')}catch(e){toast('Gagal: '+e.message)}});
+$('resumeBtn').addEventListener('click',async()=>{try{await db.ref('kontrol').update({akhiri_paksa:false,mode:'otomatis'});toast('Sistem diperintahkan melanjutkan mode otomatis')}catch(e){toast('Gagal: '+e.message)}});
+async function logout(){try{await auth.signOut()}catch(e){toast(e.message)}}
+$('logoutBtn').addEventListener('click',logout);$('logoutTop').addEventListener('click',logout);
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginError').textContent='';if(!auth)return;try{await auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value); }catch(err){$('loginError').textContent=err.message}});
+if(initFirebase()){
+ auth.onAuthStateChanged(user=>{if(user){showApp();listenData()}else showLogin()});
+}
+</script>
 </body>
-
 </html>
