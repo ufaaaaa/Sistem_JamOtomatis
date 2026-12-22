@@ -126,8 +126,11 @@
         <form id="manualForm">
           <label for="manualText">Teks yang ditampilkan di LED Matrix</label>
           <select id="manualText">
-            <option value="PEMBELAJARAN AKAN DIMULAI">PEMBELAJARAN AKAN DIMULAI</option>
-            <option value="PERGANTIAN JAM PEMBELAJARAN">PERGANTIAN JAM PEMBELAJARAN</option>
+            <option value="MATA KULIAH PERTAMA">MATA KULIAH PERTAMA</option>
+            <option value="MATA KULIAH KEDUA">MATA KULIAH KEDUA</option>
+            <option value="MATA KULIAH KETIGA">MATA KULIAH KETIGA</option>
+            <option value="MATA KULIAH KEEMPAT">MATA KULIAH KEEMPAT</option>
+            <option value="MATA KULIAH KELIMA">MATA KULIAH KELIMA</option>
             <option value="WAKTUNYA ISTIRAHAT">WAKTUNYA ISTIRAHAT</option>
             <option value="WAKTUNYA PEMBELAJARAN SELESAI">WAKTUNYA PEMBELAJARAN SELESAI</option>
           </select>
@@ -181,8 +184,11 @@
 
     <label for="modalTextSelect">Pilih Teks LED</label>
     <select id="modalTextSelect">
-      <option value="PEMBELAJARAN AKAN DIMULAI">PEMBELAJARAN AKAN DIMULAI</option>
-      <option value="PERGANTIAN JAM PEMBELAJARAN">PERGANTIAN JAM PEMBELAJARAN</option>
+      <option value="MATA KULIAH PERTAMA">MATA KULIAH PERTAMA</option>
+      <option value="MATA KULIAH KEDUA">MATA KULIAH KEDUA</option>
+      <option value="MATA KULIAH KETIGA">MATA KULIAH KETIGA</option>
+      <option value="MATA KULIAH KEEMPAT">MATA KULIAH KEEMPAT</option>
+      <option value="MATA KULIAH KELIMA">MATA KULIAH KELIMA</option>
       <option value="WAKTUNYA ISTIRAHAT">WAKTUNYA ISTIRAHAT</option>
       <option value="WAKTUNYA PEMBELAJARAN SELESAI">WAKTUNYA PEMBELAJARAN SELESAI</option>
     </select>
@@ -226,8 +232,11 @@ const firebaseConfig = {
 };
 
 const TEXT_TO_AUDIO = {
-  "PEMBELAJARAN AKAN DIMULAI": 1,
-  "PERGANTIAN JAM PEMBELAJARAN": 4,
+  "MATA KULIAH PERTAMA": 1,
+  "MATA KULIAH KEDUA": 4,
+  "MATA KULIAH KETIGA": 4,
+  "MATA KULIAH KEEMPAT": 4,
+  "MATA KULIAH KELIMA": 4,
   "WAKTUNYA ISTIRAHAT": 2,
   "WAKTUNYA PEMBELAJARAN SELESAI": 3
 };
@@ -332,17 +341,22 @@ function normalizeTextChoice(raw){
   const t = String(raw || '').toUpperCase();
   if(t.includes('ISTIRAHAT')) return 'WAKTUNYA ISTIRAHAT';
   if(t.includes('SELESAI')) return 'WAKTUNYA PEMBELAJARAN SELESAI';
-  if(t.includes('PERGANTIAN')) return 'PERGANTIAN JAM PEMBELAJARAN';
-  return 'PEMBELAJARAN AKAN DIMULAI';
+  if(t.includes('KEDUA')) return 'MATA KULIAH KEDUA';
+  if(t.includes('KETIGA')) return 'MATA KULIAH KETIGA';
+  if(t.includes('KEEMPAT')) return 'MATA KULIAH KEEMPAT';
+  if(t.includes('KELIMA')) return 'MATA KULIAH KELIMA';
+  if(t.includes('PERTAMA')) return 'MATA KULIAH PERTAMA';
+  if(t.includes('PERGANTIAN')) return 'MATA KULIAH KEDUA';
+  return 'MATA KULIAH PERTAMA';
 }
 
-function openScheduleModal({ id = null, jam = '09:00', teks = 'PERGANTIAN JAM PEMBELAJARAN', audio = 4, aktif = true, jenis = 'umum', title = 'Tambah Jadwal', onlyBreak = false }){
+function openScheduleModal({ id = null, jam = '07:00', teks = 'MATA KULIAH PERTAMA', audio = 1, aktif = true, jenis = 'umum', title = 'Tambah Jadwal', onlyBreak = false }){
   editingId = id;
   editingJenis = jenis;
   lockBreakAudio = onlyBreak;
 
   $('modalTitle').textContent = title;
-  const parts = String(jam || '09:00').split(':');
+  const parts = String(jam || '07:00').split(':');
   selectedHour = Math.max(0, Math.min(23, Number(parts[0]) || 0));
   selectedMinute = Math.max(0, Math.min(59, Number(parts[1]) || 0));
 
@@ -352,7 +366,6 @@ function openScheduleModal({ id = null, jam = '09:00', teks = 'PERGANTIAN JAM PE
   $('modalActive').checked = aktif !== false;
 
   $('scheduleModal').classList.remove('hidden');
-  // Set posisi scroll setelah modal terlihat
   requestAnimationFrame(() => {
     setWheelValue($('hourWheel'), selectedHour);
     setWheelValue($('minuteWheel'), selectedMinute);
@@ -420,7 +433,7 @@ window.editSchedule = id => {
   openScheduleModal({
     id,
     jam: v.jam || '07:00',
-    teks: v.teks || 'PEMBELAJARAN AKAN DIMULAI',
+    teks: v.teks || 'MATA KULIAH PERTAMA',
     audio: v.audio ?? 1,
     aktif: v.aktif !== false,
     jenis: v.jenis || 'umum',
@@ -450,9 +463,9 @@ window.deleteSchedule = async id => {
 
 $('addScheduleBtn').addEventListener('click', () => {
   openScheduleModal({
-    jam: '09:00',
-    teks: 'PERGANTIAN JAM PEMBELAJARAN',
-    audio: 4,
+    jam: '07:00',
+    teks: 'MATA KULIAH PERTAMA',
+    audio: 1,
     aktif: true,
     jenis: 'umum',
     title: 'Tambah Jadwal',
